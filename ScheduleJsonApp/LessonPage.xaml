@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ScheduleJsonApp.LessonPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="8" MaximumWidthRequest="560">
+            <Label x:Name="TitleLabel" FontSize="20" FontAttributes="Bold" />
+
+            <Label Text="Дисципліна *" />
+            <Entry x:Name="SubjectEntry" />
+            <Label Text="Викладач (ПІБ) *" />
+            <Entry x:Name="TeacherEntry" />
+            <Label Text="Група *" />
+            <Entry x:Name="GroupEntry" />
+            <Label Text="День *" />
+            <Picker x:Name="DayPicker" />
+            <Label Text="Час" />
+            <Entry x:Name="TimeEntry" Placeholder="напр. 08:40" />
+            <Label Text="Аудиторія" />
+            <Entry x:Name="RoomEntry" />
+            <Label Text="Вид заняття" />
+            <Entry x:Name="TypeEntry" Placeholder="Лекція / Практика / Лабораторна" />
+            <Label Text="Кількість студентів" />
+            <Entry x:Name="StudentsEntry" Keyboard="Numeric" />
+            <Label Text="Факультет" />
+            <Entry x:Name="FacultyEntry" />
+            <Label Text="Кафедра" />
+            <Entry x:Name="DepartmentEntry" />
+            <Label Text="Навчальний план" />
+            <Entry x:Name="PlanEntry" Placeholder="напр. 64 год, екзамен" />
+
+            <HorizontalStackLayout Spacing="8" Margin="0,12,0,0">
+                <Button Text="Зберегти" Clicked="OnSaveClicked" />
+                <Button Text="Скасувати" Clicked="OnCancelClicked" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

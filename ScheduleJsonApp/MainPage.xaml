@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:m="clr-namespace:ScheduleJsonCore.Models;assembly=ScheduleJsonCore"
+             x:Class="ScheduleJsonApp.MainPage"
+             Title="Розклад занять — ЛР3">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" Padding="12" RowSpacing="8">
+
+        <FlexLayout Wrap="Wrap" AlignItems="Center">
+            <Button Text="Відкрити JSON" Clicked="OnOpenClicked" Margin="2" />
+            <Button Text="Відкрити приклад" Clicked="OnOpenSampleClicked" Margin="2" />
+            <Button Text="Зберегти" Clicked="OnSaveClicked" Margin="2" />
+            <Button Text="Зберегти як" Clicked="OnSaveAsClicked" Margin="2" />
+            <BoxView WidthRequest="12" Color="Transparent" />
+            <Button Text="Додати" Clicked="OnAddClicked" Margin="2" />
+            <Button Text="Редагувати" Clicked="OnEditClicked" Margin="2" />
+            <Button Text="Видалити" Clicked="OnDeleteClicked" Margin="2" />
+            <BoxView WidthRequest="12" Color="Transparent" />
+            <Button Text="Про програму" Clicked="OnAboutClicked" Margin="2" />
+            <Button Text="Вихід" Clicked="OnExitClicked" Margin="2" />
+        </FlexLayout>
+
+        <FlexLayout Grid.Row="1" Wrap="Wrap" AlignItems="Center">
+            <Label Text="Викладач:" VerticalOptions="Center" Margin="4,0" />
+            <Entry x:Name="TeacherEntry" Placeholder="частина ПІБ" WidthRequest="170" />
+            <Label Text="День:" VerticalOptions="Center" Margin="12,0,4,0" />
+            <Picker x:Name="DayPicker" WidthRequest="140" />
+            <Label Text="Група:" VerticalOptions="Center" Margin="12,0,4,0" />
+            <Picker x:Name="GroupPicker" WidthRequest="110" />
+            <Label Text="Студентів від:" VerticalOptions="Center" Margin="12,0,4,0" />
+            <Entry x:Name="MinStudentsEntry" Keyboard="Numeric" WidthRequest="70" />
+            <Button Text="Пошук" Clicked="OnSearchClicked" Margin="12,2,2,2" />
+            <Button Text="Скинути" Clicked="OnResetClicked" Margin="2" />
+        </FlexLayout>
+
+        <Grid Grid.Row="2" ColumnDefinitions="100,60,*,100,230,70,70,80"
+              BackgroundColor="#E8E8E8" Padding="6">
+            <Label Text="День" FontAttributes="Bold" TextColor="Black" />
+            <Label Grid.Column="1" Text="Час" FontAttributes="Bold" TextColor="Black" />
+            <Label Grid.Column="2" Text="Дисципліна" FontAttributes="Bold" TextColor="Black" />
+            <Label Grid.Column="3" Text="Вид" FontAttributes="Bold" TextColor="Black" />
+            <Label Grid.Column="4" Text="Викладач" FontAttributes="Bold" TextColor="Black" />
+            <Label Grid.Column="5" Text="Група" FontAttributes="Bold" TextColor="Black" />
+            <Label Grid.Column="6" Text="Ауд." FontAttributes="Bold" TextColor="Black" />
+            <Label Grid.Column="7" Text="Студентів" FontAttributes="Bold" TextColor="Black" />
+        </Grid>
+
+        <CollectionView x:Name="LessonsView" Grid.Row="3" SelectionMode="Single">
+            <CollectionView.EmptyView>
+                <Label Text="Список порожній. Відкрийте JSON-файл або додайте заняття." 
+                       HorizontalOptions="Center" Margin="20" TextColor="Gray" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:Lesson">
+                    <Grid ColumnDefinitions="100,60,*,100,230,70,70,80" Padding="6">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup Name="CommonStates">
+                                <VisualState Name="Normal" />
+                                <VisualState Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="#FFF4C2" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Label Text="{Binding Day}" />
+                        <Label Grid.Column="1" Text="{Binding Time}" />
+                        <Label Grid.Column="2" Text="{Binding Subject}" />
+                        <Label Grid.Column="3" Text="{Binding Type}" />
+                        <Label Grid.Column="4" Text="{Binding Teacher}" />
+                        <Label Grid.Column="5" Text="{Binding Group}" />
+                        <Label Grid.Column="6" Text="{Binding Room}" />
+                        <Label Grid.Column="7" Text="{Binding Students}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label x:Name="StatusLabel" Grid.Row="4" Text="Файл не відкрито" TextColor="Gray" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ScheduleJsonApp.AboutPage"
+             Title="Про програму">
+    <VerticalStackLayout Padding="32" Spacing="10" MaximumWidthRequest="560">
+        <Label Text="Про програму" FontSize="22" FontAttributes="Bold" />
+        <Label Text="ПІБ: Бражняк Євгеній" />
+        <Label Text="Курс: 2" />
+        <Label Text="Група: К-18" />
+        <Label Text="Рік: 2026" />
+        <Label Text="Лабораторна робота №3. Диспетчер для JSON, тема «Розклад»." Margin="0,10,0,0" />
+        <Label Text="Програма відкриває JSON-файл з розкладом занять, показує його в таблиці, дозволяє додавати, редагувати та видаляти заняття, шукати за викладачем, днем, групою і кількістю студентів (LINQ) та зберігати зміни у файл." />
+        <Button Text="Закрити" Clicked="OnCloseClicked" HorizontalOptions="Start" Margin="0,16,0,0" />
+    </VerticalStackLayout>
+</ContentPage>
